@@ -8,6 +8,10 @@ ZNS.SetOpt("replaceMap", true)
 local during = STATE.bindings.M
 STATE.combat = false
 EVENT("PLAYER_REGEN_ENABLED")
+local told, before = 0, nil   -- (other addons are told of the window once, before it is first shown)
+EventRegistry:RegisterCallback("Zmap.WindowCreated", function(_, window)
+    told, before = told + 1, window == ZmapFrame and not window:IsShown()
+end)
 ZNS.Map.Open()
 STATE.combat = true
 ZNS.Map.OpenBlizzard()
@@ -48,6 +52,7 @@ OUT(("options layout: scrolls %s, after the grid %s, all inside %s"):format(
 
 STATE.player.wx, STATE.player.wy = -9460, 62
 OPEN()
+OUT(("window told to other addons: %d, before it is shown %s"):format(told, tostring(before)))
 local side = ZmapFrame.layersPanel
 OUT(("layers panel: open %s, %s"):format(tostring(side:IsShown()), ZNS.LayerTexts()))
 ZmapFrame.layersButton.scripts.OnClick(ZmapFrame.layersButton)   -- (the tab is hidden while open: nothing)

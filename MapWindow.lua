@@ -245,6 +245,7 @@ local function Create()
         ns.Fire("ZMAP_HIDE")
     end)
     ns.Fire("ZMAP_CREATED", frame)
+    EventRegistry:TriggerEvent("Zmap.WindowCreated", frame)   -- (for other addons, UI skins for example)
 end
 
 function Map.Open()

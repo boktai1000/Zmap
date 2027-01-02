@@ -128,6 +128,7 @@ CHECKS = {
                        r"^dungeon: (Las )?Minas de la Muerte, map shown true, bosses [1-9]\d*$",
                        r"^rows: [1-9]\d*, name over what it is true$", r"^errors 0$"]),
     "misc": (False, [r"^blizzard map in combat: blocked nil, zmap shown true, told true$",
+                     r"^window told to other addons: 1, before it is shown true$",
                      r"^blizzard map: shown true, toggled nil, zmap shown false$", r"^binding: M -> ZmapToggleButton$", r"^binding off: none$", r"^binding in combat: deferred, then M$",
                      r"^options panel: checks \d+, replace checked true$",
                      r"^options layout: scrolls true, after the grid true, all inside true$", r"^layers panel: open true, .*Maestros de vuelo.*$", r"^unexplored icons row: shown true, Ocultar iconos donde no has estado, off true, on after click true$",

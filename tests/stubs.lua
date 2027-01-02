@@ -274,6 +274,15 @@ function HideUIPanel(f) f:Hide() end
 function SetItemRef(link)
     if tostring(link):match("^worldmap:") then WorldMapFrame:Show() end
 end
+-- the game's own list of events, which addons may add theirs to
+EventRegistry = { callbacks = {} }
+function EventRegistry:RegisterCallback(event, fn, owner)
+    self.callbacks[event] = self.callbacks[event] or {}
+    self.callbacks[event][owner or fn] = fn
+end
+function EventRegistry:TriggerEvent(event, ...)
+    for owner, fn in pairs(self.callbacks[event] or {}) do fn(owner, ...) end
+end
 GameTooltip = CreateFrame("Frame", "GameTooltip")
 function GameTooltip:SetOwner(owner) STATE.tooltip = {} STATE.tooltipOwner = owner end
 function GameTooltip:IsOwned(f) return STATE.tooltipOwner == f end
